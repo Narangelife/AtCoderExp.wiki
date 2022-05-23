@@ -39,3 +39,8 @@ vector<int> getPrime(int maxValue){
     return primes;
 }
 ```
+
+# コミット取り消し
+```bash
+$ git reset --soft HEAD^
+```
