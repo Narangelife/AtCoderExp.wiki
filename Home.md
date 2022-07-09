@@ -75,6 +75,18 @@ vector<pair<char, int>> svec;
 RLE("abbbcc", svec);
 ```
 
+# 出力形態指定
+- 表示形式 (ex: ゼロ埋めでvalueを右側に合計2文字で。)
+```cpp
+cout << setfill('0') << right << setw(2) << value;
+```
+
+- 出力桁数
+```cpp
+cout << fixed;
+cout << setprecision(10) << X;
+```
+
 # コミット取り消し
 ```bash
 $ git reset --soft HEAD^
