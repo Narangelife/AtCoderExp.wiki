@@ -31,6 +31,30 @@ vector<int> getPrime(int maxValue){
 }
 ```
 
+# BFS
+スタート地点からゴールまでの最短距離検索  
+計算量：`O(N + M)`  
+頂点数`N`, 辺数`M`, スタート頂点`s`    
+```cpp
+vector<vector<int>> Graph(N);
+/* Graph[i].push_back(j); --- i→j の接続保存 */
+vector<int> dist(N, -1); // sからの各頂点への最短距離が格納
+queue<int> que;
+dist[0] = 0;
+que.push(s);
+
+while(!que.empty()){
+    int v = que.front();
+    que.pop();
+
+    for (int nv: Graph[v]){
+        if (dist[nv] != -1) continue;
+        dist[nv] = dist[v] + 1;
+        que.push(nv);
+    }
+}
+```
+
 # コミット取り消し
 ```bash
 $ git reset --soft HEAD^
